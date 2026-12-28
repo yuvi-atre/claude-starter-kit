@@ -1,0 +1,108 @@
+{
+  "name": "claude-starter-kit",
+  "owner": {
+    "name": "yuvi-atre"
+  },
+  "plugins": [
+    {
+      "name": "starter-skills",
+      "source": "./plugins/starter-skills",
+      "description": "Tailor a resume, process meeting transcripts, turn slides into notes, log your week, and catch AI-looking UI"
+    },
+    {
+      "name": "writing",
+      "source": "./plugins/writing",
+      "description": "humanizer and no-ai-slop: make writing sound like you"
+    },
+    {
+      "name": "obsidian",
+      "source": "./plugins/obsidian",
+      "description": "Obsidian notes, bases, canvases, CLI, and clean web page capture"
+    },
+    {
+      "name": "r3f",
+      "source": "./plugins/r3f",
+      "description": "3D on the web with React Three Fiber"
+    },
+    {
+      "name": "motion",
+      "source": "./plugins/motion",
+      "description": "stageshow (fake product UI and demos) and design-motion-principles (UI motion)"
+    },
+    {
+      "name": "find-skills",
+      "source": "./plugins/find-skills",
+      "description": "Search for more skills and install them"
+    },
+    {
+      "name": "andrej-karpathy-skills",
+      "source": "./plugins/andrej-karpathy-skills",
+      "description": "Rules that cut down common AI coding mistakes"
+    },
+    {
+      "name": "code-simplifier",
+      "source": "./plugins/code-simplifier",
+      "description": "Agent that cleans up code after you write it"
+    },
+    {
+      "name": "frontend-design",
+      "source": "./plugins/frontend-design",
+      "description": "Better looking UI, from Anthropic"
+    },
+    {
+      "name": "impeccable",
+      "source": "./plugins/impeccable",
+      "description": "Design, critique and polish for web UI"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "source": "./plugins/ui-ux-pro-max",
+      "description": "Large library of styles, palettes, fonts, plus banners, slides and brand work"
+    },
+    {
+      "name": "design-for-ai",
+      "source": "./plugins/design-for-ai",
+      "description": "Design workflow: research, plan, mock, build"
+    },
+    {
+      "name": "gsap-skills",
+      "source": "./plugins/gsap-skills",
+      "description": "Web animation with GSAP"
+    },
+    {
+      "name": "vercel-plugin",
+      "source": "./plugins/vercel-plugin",
+      "description": "Next.js, React, AI SDK, shadcn and Vercel"
+    },
+    {
+      "name": "remotion",
+      "source": {
+        "source": "github",
+        "repo": "remotion-dev/skills"
+      },
+      "description": "Make videos with React",
+      "strict": false,
+      "skills": "./skills/"
+    },
+    {
+      "name": "clayzo",
+      "source": {
+        "source": "github",
+        "repo": "Clayzo/agent-skills"
+      },
+      "description": "Make and ship Clayzo animations",
+      "strict": false,
+      "skills": "./skills/"
+    },
+    {
+      "name": "explainroo",
+      "source": {
+        "source": "github",
+        "repo": "vincentsch/explainroo"
+      },
+      "description": "Make explainer videos with a voice-over",
+      "strict": false,
+      "skills": "./skills/"
+    }
+  ]
+}

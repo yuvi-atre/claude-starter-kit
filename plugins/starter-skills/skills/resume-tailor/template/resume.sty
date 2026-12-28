@@ -1,0 +1,47 @@
+% Resume style. Uses only base LaTeX packages.
+% Times via mathptmx (psnfss). Single column, ATS-safe.
+\ProvidesPackage{resume}
+
+\usepackage[left=0.5in,right=0.5in,top=0.15in,bottom=0.15in]{geometry}
+\usepackage{mathptmx}            % Times New Roman text
+\usepackage[T1]{fontenc}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\linespread{1.0}
+
+% Vertically center content so top whitespace == bottom whitespace on every page.
+\AtBeginDocument{\vspace*{\fill}}
+\AtEndDocument{\vspace*{\fill}}
+
+% ---- Section heading: UPPERCASE + bold + full-width rule ----
+\renewcommand{\section}[1]{\vspace{4pt}{\normalsize\bfseries\MakeUppercase{#1}}\par\vspace{1.5pt}\hrule height 0.9pt\vspace{2.5pt}}
+
+% ---- Name + contact (tight, 16pt name, minimal gap) ----
+\newcommand{\name}[1]{{\centering\fontsize{16}{18}\selectfont\bfseries #1\par}\vspace{1pt}}
+\newcommand{\contact}[1]{{\centering\normalsize #1\par}\vspace{1pt}}
+
+% ---- Entry headers ----
+% Two-line: Org (bold) .. Location (bold) ; Title (italic) .. Dates (italic)
+\newcommand{\entry}[4]{\vspace{1pt}\textbf{#1}\hfill \textbf{#2}\\\textit{#3}\hfill \textit{#4}\par\vspace{1pt}}
+% One-line (projects): bold left .. bold right detail
+\newcommand{\entryone}[2]{\vspace{1pt}\textbf{#1}\hfill \textbf{#2}\par\vspace{1pt}}
+
+% ---- Bullets (base \list) with built-in line-fill measurement ----
+% \rbull logs natural (unwrapped) width vs available line width to the .log.
+% Parse "RBULL avail=.. nat=.." -> fill ratio nat/avail (over 1.000 means it wrapped).
+\newlength{\rbw}
+\newcommand{\rbull}[1]{\settowidth{\rbw}{#1}\typeout{RBULL avail=\the\linewidth nat=\the\rbw}\item #1}
+\newenvironment{bullets}{%
+  \begin{list}{\textbullet}{%
+    \setlength{\leftmargin}{1.4em}%
+    \setlength{\labelwidth}{0.9em}%
+    \setlength{\labelsep}{0.45em}%
+    \setlength{\itemsep}{0.4pt}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{1pt}%
+    \setlength{\partopsep}{0pt}%
+    \setlength{\rightmargin}{0pt}%
+  }%
+}{\end{list}}

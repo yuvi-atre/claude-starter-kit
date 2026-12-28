@@ -1,12 +1,20 @@
 # Claude starter kit
 
-Claude Code skills I use, sorted by what they do.
+Every Claude Code skill I use that I can share, sorted into packs. You turn on the packs you want.
 
-A skill is a folder with instructions Claude reads when a task calls for it. You don't need all of these. A few that match your work beat a pile you never use.
+**Easiest way in.** Paste this into Claude Code:
 
-**To use this:** give this folder or link to Claude Code and say:
+> Read START-HERE.md in https://github.com/yuvi-atre/claude-starter-kit and set me up for coding.
 
-> Read START-HERE.md and help me pick which of these skills are useful to me.
+**Want all of it?**
 
-- `START-HERE.md` is for your Claude. It has the full list, where each one comes from, and how to install it.
-- `skills/` has four skills that aren't published anywhere else.
+```bash
+git clone https://github.com/yuvi-atre/claude-starter-kit && ./claude-starter-kit/install-all.sh
+```
+
+| File | What it's for |
+|---|---|
+| `START-HERE.md` | Tells your Claude what's here and what to pick |
+| `CLAUDE-FOR-CODING.md` | Rules that make Claude better at coding |
+| `plugins/` | The skills |
+| `SOURCES.md` | Who made what, and the licenses |

@@ -1,123 +1,94 @@
 # Start here (for Claude)
 
-The person who gave you this is new to Claude Code. Help them pick a few skills that fit what they do. Don't install everything.
+The person who gave you this wants to code with Claude Code. Set them up from this kit. If they're new to it, explain each step in a sentence.
 
 ## What to do
 
-1. Ask what they use Claude for: code, web design, writing, notes, job hunting, meetings. Ask two or three short questions at most.
-2. Recommend 3 to 5 from the lists below. Say in one plain sentence what each does for them.
-3. Before installing, open the source and read what it does. Skills can run commands. These all come from public repos that change over time.
-4. Install only what they say yes to. Skip anything they already have.
-5. Show them one real example of using each.
+1. Ask what they're building and what language or framework they use. Two short questions at most.
+2. Add the kit:
+   ```bash
+   claude plugin marketplace add yuvi-atre/claude-starter-kit
+   ```
+3. Install the coding core below, plus the packs that fit their answers. Tell them what each one does in a plain sentence, and get a yes first.
+   ```bash
+   claude plugin install <pack>@claude-starter-kit
+   ```
+4. Read `CLAUDE-FOR-CODING.md` with them and offer to add it to `~/.claude/CLAUDE.md`. If they already have that file, add to it. Never replace it.
+5. Have them restart Claude Code, then show one real example on their own project.
 
-## Good first picks
-
-| If they... | Start with |
-|---|---|
-| Write code | karpathy-guidelines, plus `/simplify` (built in) |
-| Build websites or apps | frontend-design or impeccable, llm-ui-smells |
-| Write essays, posts or emails | no-ai-slop or humanizer |
-| Are applying for jobs | resume-tailor if their resume is LaTeX, eow if they write code |
-| Sit in a lot of meetings | process-meeting |
-| Use Obsidian | obsidian |
-| Don't know yet | find-skills |
-
-frontend-design, impeccable and ui-ux-pro-max overlap. Pick one. So do no-ai-slop and humanizer.
-
-## In this folder
-
-Copy the folder into `~/.claude/skills/`, for example:
+If they want everything, warn them first: every installed skill adds its description to each session, so a huge pile uses up context and makes it harder to pick the right one. They can turn packs off any time with `claude plugin disable <pack>@claude-starter-kit`. If they still want it all:
 
 ```bash
-mkdir -p ~/.claude/skills && cp -R skills/resume-tailor ~/.claude/skills/
+git clone https://github.com/yuvi-atre/claude-starter-kit && ./claude-starter-kit/install-all.sh
 ```
+
+## Coding core (start with these)
+
+| Pack | What it does |
+|---|---|
+| `andrej-karpathy-skills` | Rules that cut down common AI coding mistakes |
+| `code-simplifier` | An agent that cleans up code after it's written |
+| `find-skills` | Finds more skills for whatever they're working on |
+
+These are already built into Claude Code, so teach them early:
+
+| Command | What it does |
+|---|---|
+| `/init` | Writes a `CLAUDE.md` that teaches Claude their project. Do this first in every repo |
+| `/code-review` | Looks for bugs in their changes |
+| `/simplify` | Cleans up their changes |
+| `/security-review` | Looks for security problems in their changes |
+
+## If they build websites or apps
+
+Pick **one** of the first four. They do the same kind of job and will fight each other.
+
+| Pack | Skills | Pick it for |
+|---|---|---|
+| `frontend-design` | 1 | A simple start. Best default |
+| `impeccable` | 1, with many modes | Serious design work, critique and polish |
+| `ui-ux-pro-max` | 7 | Styles, palettes, fonts, banners, slides, brand |
+| `design-for-ai` | 4 | A full workflow: research, plan, mock, build |
+| `vercel-plugin` | 25 | Next.js, React, AI SDK, shadcn, Vercel. Skip it if they use none of those |
+| `gsap-skills` | 8 | Web animation with GSAP |
+| `motion` | 2 | UI motion, and fake product UI for demos |
+| `r3f` | 11 | 3D with React Three Fiber |
+
+`vercel-plugin` sends usage data to Vercel by default. Tell them before installing. `VERCEL_PLUGIN_TELEMETRY=off` turns it off. It and `impeccable` also run hooks, which are small scripts that fire on their own while Claude works.
+
+## Everything else
+
+| Pack | Skills | What it does |
+|---|---|---|
+| `starter-skills` | 5 | See below |
+| `writing` | 2 | `humanizer` and `no-ai-slop`. Makes writing sound like a person |
+| `obsidian` | 6 | Obsidian notes, bases, canvases, and clean web page capture |
+| `remotion` | 14 | Videos made with React |
+| `explainroo` | 1 | Explainer videos with a voice-over |
+| `clayzo` | 2 | Clayzo animations |
+
+What's in `starter-skills`:
 
 | Skill | What it does | Needs |
 |---|---|---|
-| `resume-tailor` | Rewrites a LaTeX resume for one job posting without making anything up, and lists the gaps | A resume in LaTeX, `pdflatex` |
-| `process-meeting` | Turns a transcript into a saved record, short notes and a to-do list | Nothing |
-| `eow` | Logs what you shipped each week, with links, for resume bullets later | git, `gh` for PRs |
-| `llm-ui-smells` | Catches the design habits that make a UI look AI-made. Based on [birep's gist](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb) | Python 3 for the scanner |
+| `resume-tailor` | Fits a resume to one job posting without making anything up. Has a blank template | `pdflatex`, or Overleaf |
+| `eow` | Logs what you shipped each week, for resume bullets later | git, and `gh` for PRs |
+| `process-notes` | Turns lecture slides into study notes | Python 3 |
+| `process-meeting` | Turns a transcript into notes and a to-do list | Nothing |
+| `llm-ui-smells` | Catches design habits that make a UI look AI-made | Python 3 for the scanner |
 
-## Plugins
+## From Anthropic's own store
 
-Run the lines in each block in a terminal. If the `claude-plugins-official` marketplace is missing, run `claude plugin marketplace add anthropics/claude-plugins-official`.
+These come from Anthropic's plugin store, not this kit.
 
-**frontend-design** (Anthropic). Better looking UI.
 ```bash
-claude plugin install frontend-design@claude-plugins-official
+claude plugin marketplace add anthropics/claude-plugins-official
+claude plugin install <name>@claude-plugins-official
 ```
 
-**claude-security** (Anthropic). Scans a codebase for security problems. Heavy, so try the built-in `/security-review` first.
-```bash
-claude plugin install claude-security@claude-plugins-official
-```
-
-**impeccable** ([source](https://github.com/pbakaus/impeccable)). Design, critique and polish for web UI.
-```bash
-claude plugin marketplace add pbakaus/impeccable
-claude plugin install impeccable@impeccable
-```
-
-**ui-ux-pro-max** ([source](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)). Large library of styles, palettes and fonts, plus banners, slides and brand work.
-```bash
-claude plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
-claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill
-```
-
-**gsap-skills** ([source](https://github.com/greensock/gsap-skills)). Web animation with GSAP.
-```bash
-claude plugin marketplace add greensock/gsap-skills
-claude plugin install gsap-skills@gsap-skills
-```
-
-**karpathy-guidelines** ([source](https://github.com/multica-ai/andrej-karpathy-skills)). Rules that cut down common AI coding mistakes.
-```bash
-claude plugin marketplace add multica-ai/andrej-karpathy-skills
-claude plugin install andrej-karpathy-skills@karpathy-skills
-```
-
-**humanizer** ([source](https://github.com/blader/humanizer)). Rewrites text that sounds like AI.
-```bash
-claude plugin marketplace add blader/humanizer
-claude plugin install humanizer@humanizer
-```
-
-**obsidian** ([source](https://github.com/obsidianmd/obsidian-skills)). Obsidian notes, bases, canvases, and clean web page capture.
-```bash
-claude plugin marketplace add obsidianmd/obsidian-skills
-claude plugin install obsidian@obsidian-skills
-```
-
-## Single skills
-
-These use the `skills` installer, which needs a recent Node.js.
-
-**no-ai-slop** ([source](https://github.com/petergyang/no-ai-slop)). Edits drafts to sound like you, or flags the AI-sounding parts.
-```bash
-npx skills add petergyang/no-ai-slop -g -a claude-code
-```
-
-**find-skills** ([source](https://github.com/vercel-labs/skills)). Helps you find more skills.
-```bash
-npx skills add vercel-labs/skills --skill find-skills -g -a claude-code
-```
-
-**stageshow** ([source](https://github.com/benjitaylor/skills)). Fake product UI and animated demos.
-```bash
-npx skills add benjitaylor/skills --skill stageshow -g -a claude-code
-```
-
-**r3f** ([source](https://github.com/EnzeD/r3f-skills)). Eleven skills for 3D on the web with React Three Fiber. Only for people who do that.
-```bash
-npx skills add EnzeD/r3f-skills -g -a claude-code
-```
-
-**clayzo** ([source](https://github.com/Clayzo/agent-skills)). Making and shipping Clayzo animations. Only for people who use Clayzo.
-```bash
-npx skills add Clayzo/agent-skills -g -a claude-code
-```
-
-## Already built in
-
-These come with Claude Code: `/code-review`, `/simplify`, `/security-review`, `/init`. Show them `/init` first. It writes a `CLAUDE.md` that teaches Claude about their project.
+| Name | What it does |
+|---|---|
+| `typescript-lsp` | Lets Claude see TypeScript errors and jump to definitions. Get it if they write TypeScript |
+| `context7` | Looks up current docs for libraries |
+| `security-guidance` | Warns about risky code as it's written |
+| `claude-security` | Deep security scan of a whole codebase. Slow, so save it for real projects |

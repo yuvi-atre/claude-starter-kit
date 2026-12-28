@@ -1,0 +1,60 @@
+% ── Resume template ──────────────────────────
+% Replace every placeholder below with your real content. Keep the macro names.
+% Copy this to resume.tex, then compile:  pdflatex -interaction=nonstopmode resume.tex
+% Target: ONE page. Every bullet must fit on ONE line (run: python3 fill.py resume)
+%
+% Macros (defined in resume.sty — do not edit that file):
+%   \name{...}                              full name, 16pt bold centered
+%   \contact{...}                           one line; separate items with \textbar{}
+%   \section{...}                           section heading (auto-uppercased + rule)
+%   \entry{org}{location}{title}{dates}      job / education heading (4 args)
+%   \entryone{title}{location}              project heading (2 args)
+%   \rbull{...}                              one bullet  ← the tailor only edits these
+%   \begin{bullets} ... \end{bullets}       wraps the \rbull lines
+%
+% Escape these in your text:  %  &  _  #  $  →  \%  \&  \_  \#  \$
+% ─────────────────────────────────────────────────────────────────────────────
+
+\documentclass[10pt]{article}
+\usepackage{resume}
+\begin{document}
+
+\name{Your Name}
+\contact{555-555-5555 \textbar{} you@school.edu \textbar{} linkedin.com/in/you \textbar{} github.com/you}
+
+\section{Education}
+\entry{Your University, College of X}{GPA: 3.9 / 4.0}{B.S. in Your Major, Honors}{Expected Graduation: May 20XX}
+\begin{bullets}
+\rbull{\textbf{Relevant Coursework:} Data Structures, Algorithms, Databases, Operating Systems}
+\rbull{\textbf{Honors / Scholarships:} one line each, only if strong}
+\end{bullets}
+
+\section{Technical Skills}
+\begin{bullets}
+\rbull{\textbf{Languages:} ... \textbar{} \textbf{Frameworks:} ...}
+\rbull{\textbf{Developer Tools:} ...}
+\end{bullets}
+
+\section{Professional Experience}
+\entry{Company}{City, ST}{Your Title}{Mon 20XX -- Mon 20XX}
+\begin{bullets}
+\rbull{Outcome-first bullet: what changed, by how much, how you did it — one line}
+\rbull{Second bullet — one line}
+\rbull{Third bullet — one line}
+\end{bullets}
+
+\section{Project Experience}
+\entryone{Project Name \textbar{} award or context}{City, ST}
+\begin{bullets}
+\rbull{One line}
+\rbull{One line}
+\end{bullets}
+
+\section{Leadership \& Involvement}
+\entry{Organization}{City, ST}{Your Role}{Mon 20XX -- Present}
+\begin{bullets}
+\rbull{One line}
+\rbull{One line}
+\end{bullets}
+
+\end{document}
